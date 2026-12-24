@@ -1,4 +1,5 @@
 using System.Linq.Expressions;
+using AlephMapper;
 using Raytha.Application.Common.Models;
 using Raytha.Application.Roles;
 using Raytha.Application.UserGroups;
@@ -6,7 +7,7 @@ using Raytha.Domain.Entities;
 
 namespace Raytha.Application.Login;
 
-public record LoginDto : BaseEntityDto
+public partial record LoginDto : BaseEntityDto
 {
     public string EmailAddress { get; init; } = string.Empty;
     public string FirstName { get; init; } = string.Empty;
@@ -27,14 +28,9 @@ public record LoginDto : BaseEntityDto
     public IEnumerable<UserGroupDto> UserGroups { get; init; } = new List<UserGroupDto>();
     public dynamic CustomAttributes { get; init; }
 
-    public static Expression<Func<User, LoginDto>> GetProjection()
-    {
-        return entity => GetProjection(entity);
-    }
-
-    public static LoginDto GetProjection(User entity)
-    {
-        return new LoginDto
+    [Projectable]
+    public static LoginDto GetProjection(User entity) =>
+        new()
         {
             Id = entity.Id,
             FirstName = entity.FirstName,
@@ -43,11 +39,10 @@ public record LoginDto : BaseEntityDto
             LastLoggedInTime = entity.LastLoggedInTime,
             IsActive = entity.IsActive,
             LastModificationTime = entity.LastModificationTime,
-            Roles = entity.Roles.AsQueryable().Select(RoleDto.GetProjection()),
-            UserGroups = entity.UserGroups.AsQueryable().Select(UserGroupDto.GetProjection()),
+            Roles = entity.Roles.Select(role => RoleDto.GetProjection(role)),
+            UserGroups = entity.UserGroups.Select(UserGroupDto.GetProjection),
             IsAdmin = entity.IsAdmin,
             SsoId = entity.SsoId,
             AuthenticationScheme = entity.AuthenticationScheme?.DeveloperName ?? string.Empty,
         };
-    }
 }

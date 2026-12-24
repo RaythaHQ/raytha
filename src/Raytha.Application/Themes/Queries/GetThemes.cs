@@ -1,4 +1,4 @@
-﻿using Mediator;
+using Mediator;
 using Microsoft.EntityFrameworkCore;
 using Raytha.Application.Common.Interfaces;
 using Raytha.Application.Common.Models;
@@ -27,11 +27,7 @@ public class GetThemes
             CancellationToken cancellationToken
         )
         {
-            var query = _db
-                .Themes.AsNoTracking()
-                .Include(t => t.CreatorUser)
-                .Include(t => t.LastModifierUser)
-                .AsQueryable();
+            var query = _db.Themes.AsNoTracking();
 
             if (!string.IsNullOrEmpty(request.Search))
             {
@@ -42,7 +38,7 @@ public class GetThemes
             var total = await query.CountAsync(cancellationToken);
             var items = await query
                 .ApplyPaginationInput(request)
-                .Select(ThemeDto.GetProjection())
+                .Select(ThemeDto.GetProjectionExpression())
                 .ToArrayAsync(cancellationToken);
 
             return new QueryResponseDto<ListResultDto<ThemeDto>>(

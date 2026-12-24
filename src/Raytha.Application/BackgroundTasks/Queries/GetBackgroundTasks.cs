@@ -59,7 +59,7 @@ public class GetBackgroundTasks
             var total = await query.CountAsync(cancellationToken);
             var items = await query
                 .ApplyPaginationInput(request)
-                .Select(BackgroundTaskDto.GetProjection())
+                .Select(BackgroundTaskDto.GetProjectionExpression())
                 .ToArrayAsync(cancellationToken);
 
             return new QueryResponseDto<ListResultDto<BackgroundTaskDto>>(

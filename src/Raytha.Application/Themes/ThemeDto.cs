@@ -1,10 +1,11 @@
-﻿using System.Linq.Expressions;
+using System.Linq.Expressions;
+using AlephMapper;
 using Raytha.Application.Common.Models;
 using Raytha.Domain.Entities;
 
 namespace Raytha.Application.Themes;
 
-public record ThemeDto : BaseAuditableEntityDto
+public partial record ThemeDto : BaseAuditableEntityDto
 {
     public required string Title { get; init; }
     public required string DeveloperName { get; init; }
@@ -13,14 +14,9 @@ public record ThemeDto : BaseAuditableEntityDto
     public AuditableUserDto? CreatorUser { get; init; }
     public AuditableUserDto? LastModifierUser { get; init; }
 
-    public static Expression<Func<Theme, ThemeDto>> GetProjection()
-    {
-        return entity => GetProjection(entity);
-    }
-
-    public static ThemeDto GetProjection(Theme entity)
-    {
-        return new ThemeDto
+    [Projectable]
+    public static ThemeDto GetProjection(Theme entity) =>
+        new()
         {
             Id = entity.Id,
             Title = entity.Title,
@@ -34,5 +30,4 @@ public record ThemeDto : BaseAuditableEntityDto
             LastModifierUserId = entity.LastModifierUserId,
             LastModificationTime = entity.LastModificationTime,
         };
-    }
 }

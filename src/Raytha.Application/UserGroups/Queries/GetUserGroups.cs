@@ -1,4 +1,4 @@
-﻿using Mediator;
+using Mediator;
 using Microsoft.EntityFrameworkCore;
 using Raytha.Application.Common.Interfaces;
 using Raytha.Application.Common.Models;
@@ -44,7 +44,7 @@ public class GetUserGroups
             var total = await query.CountAsync(cancellationToken);
             var items = await query
                 .ApplyPaginationInput(request)
-                .Select(UserGroupDto.GetProjection())
+                .Select(UserGroupDto.GetProjectionExpression())
                 .ToArrayAsync(cancellationToken);
 
             return new QueryResponseDto<ListResultDto<UserGroupDto>>(

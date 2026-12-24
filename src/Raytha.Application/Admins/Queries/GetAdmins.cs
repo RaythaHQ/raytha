@@ -32,13 +32,12 @@ public class GetAdmins
             CancellationToken cancellationToken
         )
         {
-            var query = _db.Users.AsNoTracking().Include(p => p.Roles).Where(p => p.IsAdmin);
+            var query = _db.Users.AsNoTracking().Where(p => p.IsAdmin);
 
             if (!string.IsNullOrEmpty(request.Search))
             {
                 var searchQuery = request.Search.ToLower();
                 query = query
-                    .Include(p => p.Roles)
                     .Where(d =>
                         d.FirstName.ToLower().Contains(searchQuery)
                         || d.LastName.ToLower().Contains(searchQuery)
@@ -50,7 +49,7 @@ public class GetAdmins
             var total = await query.CountAsync(cancellationToken);
             var items = await query
                 .ApplyPaginationInput(request)
-                .Select(AdminDto.GetProjection())
+                .Select(AdminDto.GetProjectionExpression())
                 .ToArrayAsync(cancellationToken);
 
             return new QueryResponseDto<ListResultDto<AdminDto>>(

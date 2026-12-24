@@ -57,7 +57,7 @@ public class GetAuthenticationSchemes
             var total = await query.CountAsync(cancellationToken);
             var items = await query
                 .ApplyPaginationInput(request)
-                .Select(AuthenticationSchemeDto.GetProjection())
+                .Select(AuthenticationSchemeDto.GetProjectionExpression())
                 .ToArrayAsync(cancellationToken);
 
             return new QueryResponseDto<ListResultDto<AuthenticationSchemeDto>>(

@@ -230,7 +230,7 @@ public class LoginWithSaml
                     Salt = salt,
                     PasswordHash = PasswordUtility.Hash(PasswordUtility.RandomPassword(12), salt),
                     SsoId = nameID,
-                    UserGroups = foundUserGroups,
+                    UserGroups = foundUserGroups ?? [],
                 };
             }
             else

@@ -313,7 +313,7 @@ public class LoginWithJwt
                     Salt = salt,
                     PasswordHash = PasswordUtility.Hash(PasswordUtility.RandomPassword(12), salt),
                     SsoId = sub,
-                    UserGroups = foundUserGroups,
+                    UserGroups = foundUserGroups ?? [],
                 };
             }
             else

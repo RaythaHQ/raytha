@@ -11,6 +11,10 @@
     <ProjectReference Include="..\Raytha.Domain\Raytha.Domain.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="AlephMapper">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
     <PackageReference Include="LumenWorksCsvReader2" />
     <PackageReference Include="Microsoft.Extensions.Http" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
