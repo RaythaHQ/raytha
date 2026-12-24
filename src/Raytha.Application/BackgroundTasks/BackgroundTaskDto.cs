@@ -1,10 +1,11 @@
-﻿using System.Linq.Expressions;
+using System.Linq.Expressions;
+using AlephMapper;
 using Raytha.Application.Common.Models;
 using Raytha.Domain.Entities;
 
 namespace Raytha.Application.BackgroundTasks;
 
-public record BackgroundTaskDto : BaseEntityDto
+public partial record BackgroundTaskDto : BaseEntityDto
 {
     public string Name { get; set; }
     public string? Args { get; set; }
@@ -18,14 +19,9 @@ public record BackgroundTaskDto : BaseEntityDto
     public DateTime? CompletionTime { get; set; }
     public int TaskStep { get; set; }
 
-    public static Expression<Func<BackgroundTask, BackgroundTaskDto>> GetProjection()
-    {
-        return entity => GetProjection(entity);
-    }
-
-    public static BackgroundTaskDto GetProjection(BackgroundTask entity)
-    {
-        return new BackgroundTaskDto
+    [Projectable]
+    public static BackgroundTaskDto GetProjection(BackgroundTask entity) =>
+        new()
         {
             Id = entity.Id,
             Name = entity.Name,
@@ -40,5 +36,4 @@ public record BackgroundTaskDto : BaseEntityDto
             NumberOfRetries = entity.NumberOfRetries,
             TaskStep = entity.TaskStep,
         };
-    }
 }

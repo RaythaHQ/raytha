@@ -1,11 +1,12 @@
 using System.Linq.Expressions;
+using AlephMapper;
 using Raytha.Application.Common.Models;
 using Raytha.Domain.Entities;
 using Raytha.Domain.ValueObjects;
 
 namespace Raytha.Application.AuthenticationSchemes;
 
-public record AuthenticationSchemeDto : BaseAuditableEntityDto
+public partial record AuthenticationSchemeDto : BaseAuditableEntityDto
 {
     public AuthenticationSchemeType AuthenticationSchemeType { get; init; }
     public string Label { get; init; } = string.Empty;
@@ -26,14 +27,9 @@ public record AuthenticationSchemeDto : BaseAuditableEntityDto
     public int BruteForceProtectionMaxFailedAttempts { get; init; }
     public int BruteForceProtectionWindowInSeconds { get; init; }
 
-    public static Expression<Func<AuthenticationScheme, AuthenticationSchemeDto>> GetProjection()
-    {
-        return authScheme => GetProjection(authScheme);
-    }
-
-    public static AuthenticationSchemeDto GetProjection(AuthenticationScheme entity)
-    {
-        return new AuthenticationSchemeDto
+    [Projectable]
+    public static AuthenticationSchemeDto GetProjection(AuthenticationScheme entity) =>
+        new()
         {
             Id = entity.Id,
             Label = entity.Label,
@@ -58,5 +54,4 @@ public record AuthenticationSchemeDto : BaseAuditableEntityDto
             BruteForceProtectionMaxFailedAttempts = entity.BruteForceProtectionMaxFailedAttempts,
             BruteForceProtectionWindowInSeconds = entity.BruteForceProtectionWindowInSeconds,
         };
-    }
 }

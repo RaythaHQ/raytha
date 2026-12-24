@@ -1,11 +1,12 @@
 using System.Linq.Expressions;
+using AlephMapper;
 using CSharpVitamins;
 using Raytha.Application.Common.Models;
 using Raytha.Domain.Entities;
 
 namespace Raytha.Application.AuditLogs;
 
-public record AuditLogDto : BaseAuditableEntityDto
+public partial record AuditLogDto : BaseAuditableEntityDto
 {
     public string Category { get; init; } = null!;
     public string Request { get; init; } = null!;
@@ -15,14 +16,9 @@ public record AuditLogDto : BaseAuditableEntityDto
 
     public ShortGuid? EntityId { get; init; }
 
-    public static Expression<Func<AuditLog, AuditLogDto>> GetProjection()
-    {
-        return auditLog => GetProjection(auditLog);
-    }
-
-    public static AuditLogDto GetProjection(AuditLog auditLog)
-    {
-        return new AuditLogDto
+    [Projectable]
+    public static AuditLogDto GetProjection(AuditLog auditLog) =>
+        new()
         {
             Id = auditLog.Id,
             CreationTime = auditLog.CreationTime,
@@ -33,5 +29,4 @@ public record AuditLogDto : BaseAuditableEntityDto
             IpAddress = auditLog.IpAddress,
             EntityId = auditLog.EntityId,
         };
-    }
 }

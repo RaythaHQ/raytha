@@ -1,4 +1,4 @@
-﻿using System.Linq.Expressions;
+using System.Linq.Expressions;
 using System.Text;
 using Raytha.Application.Common.Interfaces;
 using Raytha.Application.Common.Models.RenderModels;
@@ -26,31 +26,21 @@ public record AuthenticationScheme_RenderModel : IInsertTemplateVariable
     public string LoginButtonText { get; init; } = string.Empty;
     public string SignOutUrl { get; init; } = string.Empty;
 
-    public static Expression<
-        Func<AuthenticationSchemeDto, AuthenticationScheme_RenderModel>
-    > GetProjection()
-    {
-        return authScheme => GetProjection(authScheme);
-    }
-
-    public static AuthenticationScheme_RenderModel GetProjection(AuthenticationSchemeDto entity)
-    {
-        if (entity == null)
-            return null;
-
-        return new AuthenticationScheme_RenderModel
-        {
-            Id = entity.Id,
-            Label = entity.Label,
-            DeveloperName = entity.DeveloperName,
-            SignInUrl = entity.SignInUrl,
-            SignOutUrl = entity.SignOutUrl,
-            LoginButtonText = entity.LoginButtonText,
-            IsBuiltInAuth = entity.IsBuiltInAuth,
-            IsEnabledForUsers = entity.IsEnabledForUsers,
-            IsEnabledForAdmins = entity.IsEnabledForAdmins,
-        };
-    }
+    public static AuthenticationScheme_RenderModel? GetProjection(AuthenticationSchemeDto? entity) =>
+        entity == null
+            ? null
+            : new AuthenticationScheme_RenderModel
+            {
+                Id = entity.Id,
+                Label = entity.Label,
+                DeveloperName = entity.DeveloperName,
+                SignInUrl = entity.SignInUrl,
+                SignOutUrl = entity.SignOutUrl,
+                LoginButtonText = entity.LoginButtonText,
+                IsBuiltInAuth = entity.IsBuiltInAuth,
+                IsEnabledForUsers = entity.IsEnabledForUsers,
+                IsEnabledForAdmins = entity.IsEnabledForAdmins,
+            };
 
     private IEnumerable<string> GetNakedDeveloperNames()
     {

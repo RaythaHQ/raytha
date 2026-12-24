@@ -77,7 +77,7 @@ public class GetAuditLogs
             var total = await query.CountAsync(cancellationToken);
             var items = await query
                 .ApplyPaginationInput(request)
-                .Select(AuditLogDto.GetProjection())
+                .Select(AuditLogDto.GetProjectionExpression())
                 .ToArrayAsync(cancellationToken);
 
             return new QueryResponseDto<ListResultDto<AuditLogDto>>(

@@ -1,11 +1,12 @@
 using System.Linq.Expressions;
+using AlephMapper;
 using Raytha.Application.Common.Models;
 using Raytha.Application.Roles;
 using Raytha.Domain.Entities;
 
 namespace Raytha.Application.Admins;
 
-public record AdminDto : BaseFullAuditableEntityDto
+public partial record AdminDto : BaseFullAuditableEntityDto
 {
     public bool IsActive { get; init; }
     public DateTime? LastLoggedInTime { get; init; }
@@ -24,14 +25,9 @@ public record AdminDto : BaseFullAuditableEntityDto
 
     public IEnumerable<RecentlyAccessedView> RecentlyAccessedViews { get; init; }
 
-    public static Expression<Func<User, AdminDto>> GetProjection()
-    {
-        return entity => GetProjection(entity);
-    }
-
-    public static AdminDto GetProjection(User entity)
-    {
-        return new AdminDto
+    [Projectable]
+    public static AdminDto GetProjection(User entity) =>
+        new()
         {
             Id = entity.Id,
             FirstName = entity.FirstName,
@@ -43,9 +39,8 @@ public record AdminDto : BaseFullAuditableEntityDto
             CreationTime = entity.CreationTime,
             LastModificationTime = entity.LastModificationTime,
             LastModifierUserId = entity.LastModifierUserId,
-            Roles = entity.Roles.AsQueryable().Select(RoleDto.GetProjection()),
+            Roles = entity.Roles.Select(role => RoleDto.GetProjection(role)),
             IsAdmin = entity.IsAdmin,
             RecentlyAccessedViews = entity.RecentlyAccessedViews,
         };
-    }
 }

@@ -1,28 +1,23 @@
-﻿using System.Linq.Expressions;
+using System.Linq.Expressions;
+using AlephMapper;
 using Raytha.Application.Common.Models;
 using Raytha.Domain.Entities;
 
 namespace Raytha.Application.Admins;
 
-public record ApiKeyDto : BaseEntityDto
+public partial record ApiKeyDto : BaseEntityDto
 {
     public Guid? CreatorUserId { get; init; }
     public AuditableUserDto? CreatorUser { get; init; }
     public DateTime? CreationTime { get; init; }
 
-    public static Expression<Func<ApiKey, ApiKeyDto>> GetProjection()
-    {
-        return entity => GetProjection(entity);
-    }
-
-    public static ApiKeyDto GetProjection(ApiKey entity)
-    {
-        return new ApiKeyDto
+    [Projectable]
+    public static ApiKeyDto GetProjection(ApiKey entity) =>
+        new()
         {
             Id = entity.Id,
             CreatorUserId = entity.CreatorUserId,
             CreationTime = entity.CreationTime,
             CreatorUser = AuditableUserDto.GetProjection(entity.CreatorUser),
         };
-    }
 }

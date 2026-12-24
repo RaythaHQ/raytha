@@ -1,9 +1,10 @@
-﻿using System.Linq.Expressions;
+using System.Linq.Expressions;
+using AlephMapper;
 using Raytha.Domain.Entities;
 
 namespace Raytha.Application.Common.Models;
 
-public record AuditableUserDto : BaseEntityDto
+public partial record AuditableUserDto : BaseEntityDto
 {
     public string FirstName { get; init; } = string.Empty;
     public string LastName { get; init; } = string.Empty;
@@ -19,22 +20,13 @@ public record AuditableUserDto : BaseEntityDto
         }
     }
 
-    public static Expression<Func<User?, AuditableUserDto?>> GetProjection()
-    {
-        return entity => GetProjection(entity);
-    }
-
-    public static AuditableUserDto? GetProjection(User? entity)
-    {
-        if (entity == null)
-            return null;
-
-        return new AuditableUserDto
+    [Projectable]
+    public static AuditableUserDto? GetProjection(User? entity) =>
+        entity == null ? null : new AuditableUserDto
         {
             Id = entity.Id,
             FirstName = entity.FirstName,
             LastName = entity.LastName,
             EmailAddress = entity.EmailAddress,
         };
-    }
 }

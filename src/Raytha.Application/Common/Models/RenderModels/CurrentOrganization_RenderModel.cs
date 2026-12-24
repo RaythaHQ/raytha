@@ -1,4 +1,4 @@
-﻿using Raytha.Application.AuthenticationSchemes;
+using Raytha.Application.AuthenticationSchemes;
 using Raytha.Application.Common.Interfaces;
 using Raytha.Domain.ValueObjects;
 
@@ -17,33 +17,28 @@ public record CurrentOrganization_RenderModel : IInsertTemplateVariable
     public string HomePageId { get; init; }
     public IEnumerable<AuthenticationScheme_RenderModel> AuthenticationSchemes { get; init; }
 
-    public static CurrentOrganization_RenderModel GetProjection(ICurrentOrganization entity)
-    {
-        if (entity == null)
-            return null;
-
-        return new CurrentOrganization_RenderModel
-        {
-            EmailAndPasswordIsEnabledForAdmin = entity.AuthenticationSchemes.Any(p =>
-                p.DeveloperName == AuthenticationSchemeType.EmailAndPassword.DeveloperName
-                && p.IsEnabledForAdmins
-            ),
-            EmailAndPasswordIsEnabledForUsers = entity.AuthenticationSchemes.Any(p =>
-                p.DeveloperName == AuthenticationSchemeType.EmailAndPassword.DeveloperName
-                && p.IsEnabledForUsers
-            ),
-            OrganizationName = entity.OrganizationName,
-            WebsiteUrl = entity.WebsiteUrl,
-            TimeZone = entity.TimeZone,
-            DateFormat = entity.DateFormat,
-            SmtpDefaultFromAddress = entity.SmtpDefaultFromAddress,
-            SmtpDefaultFromName = entity.SmtpDefaultFromName,
-            HomePageId = entity.HomePageId,
-            AuthenticationSchemes = entity.AuthenticationSchemes.Select(p =>
-                AuthenticationScheme_RenderModel.GetProjection(p)
-            ),
-        };
-    }
+    public static CurrentOrganization_RenderModel? GetProjection(ICurrentOrganization? entity) =>
+        entity == null
+            ? null
+            : new CurrentOrganization_RenderModel
+            {
+                EmailAndPasswordIsEnabledForAdmin = entity.AuthenticationSchemes.Any(p =>
+                    p.DeveloperName == AuthenticationSchemeType.EmailAndPassword.DeveloperName
+                    && p.IsEnabledForAdmins
+                ),
+                EmailAndPasswordIsEnabledForUsers = entity.AuthenticationSchemes.Any(p =>
+                    p.DeveloperName == AuthenticationSchemeType.EmailAndPassword.DeveloperName
+                    && p.IsEnabledForUsers
+                ),
+                OrganizationName = entity.OrganizationName,
+                WebsiteUrl = entity.WebsiteUrl,
+                TimeZone = entity.TimeZone,
+                DateFormat = entity.DateFormat,
+                SmtpDefaultFromAddress = entity.SmtpDefaultFromAddress,
+                SmtpDefaultFromName = entity.SmtpDefaultFromName,
+                HomePageId = entity.HomePageId,
+                AuthenticationSchemes = entity.AuthenticationSchemes.Select(AuthenticationScheme_RenderModel.GetProjection),
+            };
 
     public IEnumerable<string> GetDeveloperNames()
     {

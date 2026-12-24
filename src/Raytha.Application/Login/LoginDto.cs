@@ -1,4 +1,5 @@
 using System.Linq.Expressions;
+using AlephMapper;
 using Raytha.Application.Common.Models;
 using Raytha.Application.Roles;
 using Raytha.Application.UserGroups;
@@ -27,11 +28,6 @@ public record LoginDto : BaseEntityDto
     public IEnumerable<UserGroupDto> UserGroups { get; init; } = new List<UserGroupDto>();
     public dynamic CustomAttributes { get; init; }
 
-    public static Expression<Func<User, LoginDto>> GetProjection()
-    {
-        return entity => GetProjection(entity);
-    }
-
     public static LoginDto GetProjection(User entity)
     {
         return new LoginDto
@@ -44,7 +40,7 @@ public record LoginDto : BaseEntityDto
             IsActive = entity.IsActive,
             LastModificationTime = entity.LastModificationTime,
             Roles = entity.Roles.AsQueryable().Select(RoleDto.GetProjection()),
-            UserGroups = entity.UserGroups.AsQueryable().Select(UserGroupDto.GetProjection()),
+            UserGroups = entity.UserGroups.Select(UserGroupDto.GetProjection),
             IsAdmin = entity.IsAdmin,
             SsoId = entity.SsoId,
             AuthenticationScheme = entity.AuthenticationScheme?.DeveloperName ?? string.Empty,

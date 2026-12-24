@@ -1,4 +1,4 @@
-﻿using CSharpVitamins;
+using CSharpVitamins;
 using Mediator;
 using Microsoft.EntityFrameworkCore;
 using Raytha.Application.Common.Interfaces;
@@ -37,7 +37,7 @@ public class GetApiKeysForAdmin
             var total = await query.CountAsync(cancellationToken);
             var items = await query
                 .ApplyPaginationInput(request)
-                .Select(ApiKeyDto.GetProjection())
+                .Select(ApiKeyDto.GetProjectionExpression())
                 .ToArrayAsync(cancellationToken);
 
             return new QueryResponseDto<ListResultDto<ApiKeyDto>>(
