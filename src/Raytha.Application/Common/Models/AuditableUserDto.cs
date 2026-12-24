@@ -22,11 +22,13 @@ public partial record AuditableUserDto : BaseEntityDto
 
     [Projectable]
     public static AuditableUserDto? GetProjection(User? entity) =>
-        entity == null ? null : new AuditableUserDto
-        {
-            Id = entity.Id,
-            FirstName = entity.FirstName,
-            LastName = entity.LastName,
-            EmailAddress = entity.EmailAddress,
-        };
+        entity == null
+            ? null
+            : new AuditableUserDto
+            {
+                Id = entity.Id,
+                FirstName = entity.FirstName,
+                LastName = entity.LastName,
+                EmailAddress = entity.EmailAddress,
+            };
 }

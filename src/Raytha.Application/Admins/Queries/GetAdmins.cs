@@ -32,7 +32,7 @@ public class GetAdmins
             CancellationToken cancellationToken
         )
         {
-            var query = _db.Users.Where(p => p.IsAdmin);
+            var query = _db.Users.AsNoTracking().Where(p => p.IsAdmin);
 
             if (!string.IsNullOrEmpty(request.Search))
             {
